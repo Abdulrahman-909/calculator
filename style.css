@@ -1,0 +1,415 @@
+
+/* =====================================
+   1. CSS VARIABLES
+===================================== */
+
+:root {
+    --background: #0b1120;
+    --surface: #151e30;
+    --surface-hover: #202c42;
+    --border: #26344b;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+
+    --operator: #243b62;
+    --utility: #29364a;
+    --success: #10b981;
+
+    --radius: 16px;
+    --transition: 0.2s ease;
+}
+
+
+/* =====================================
+   2. RESET AND GLOBAL STYLES
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+/* =====================================
+   3. MAIN APPLICATION
+===================================== */
+
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+}
+
+
+/* =====================================
+   4. HEADER
+===================================== */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.brand h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.header-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.header-button {
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+
+    padding: 10px 16px;
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.header-button:hover {
+    background: var(--surface-hover);
+}
+
+
+/* =====================================
+   5. MAIN WORKSPACE
+===================================== */
+
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+}
+
+
+/* =====================================
+   6. CALCULATOR PANEL
+===================================== */
+
+.calculator-panel,
+.history-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.calculator-panel {
+    padding: 24px;
+}
+
+
+/* =====================================
+   7. CALCULATOR DISPLAY
+===================================== */
+
+.calculator-display {
+    min-height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    padding: 15px 10px;
+    margin-bottom: 20px;
+
+    overflow: hidden;
+}
+
+.expression {
+    width: 100%;
+    color: var(--text-secondary);
+
+    font-size: 18px;
+    text-align: right;
+
+    min-height: 28px;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    width: 100%;
+    font-size: clamp(30px, 5vw, 42px);
+    font-weight: 600;
+    text-align: right;
+
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   8. SCIENTIFIC BUTTONS
+===================================== */
+
+.scientific-section {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+
+/* =====================================
+   9. STANDARD KEYPAD
+===================================== */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+
+/* =====================================
+   10. CALCULATOR BUTTONS
+===================================== */
+
+.calculator-button {
+    min-height: 55px;
+
+    background: #1c293d;
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.calculator-button:hover {
+    background: var(--surface-hover);
+    transform: translateY(-2px);
+}
+
+.calculator-button:active {
+    transform: scale(0.96);
+}
+
+
+/* Scientific buttons */
+
+.scientific-section .calculator-button {
+    min-height: 43px;
+
+    background: #1d2b43;
+    color: #a5b4fc;
+
+    font-size: 14px;
+}
+
+.scientific-section .calculator-button:hover {
+    background: #293c5d;
+}
+
+
+/* Utility buttons */
+
+.calculator-button.utility {
+    background: var(--utility);
+    color: #cbd5e1;
+}
+
+
+/* Operator buttons */
+
+.calculator-button.operator {
+    background: var(--operator);
+    color: #93c5fd;
+}
+
+.calculator-button.operator:hover {
+    background: #304e7b;
+}
+
+
+/* Equals button */
+
+.calculator-button.equals {
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.calculator-button.equals:hover {
+    background: var(--accent-hover);
+}
+
+
+/* =====================================
+   11. HISTORY PANEL
+===================================== */
+
+.history-panel {
+    padding: 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 100%;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-header h2 {
+    font-size: 19px;
+}
+
+.text-button {
+    background: none;
+    border: none;
+
+    color: #818cf8;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.text-button:hover {
+    color: white;
+}
+
+.history-list {
+    padding-top: 15px;
+    overflow-y: auto;
+    max-height: 450px;
+}
+
+.empty-history {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   12. FOOTER
+===================================== */
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   13. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .history-panel {
+        min-height: 180px;
+    }
+
+    .history-list {
+        max-height: 200px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .app-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .header-controls {
+        gap: 6px;
+    }
+
+    .header-button {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .calculator-panel {
+        padding: 14px;
+    }
+
+    .calculator-button {
+        min-height: 49px;
+        font-size: 15px;
+    }
+
+    .scientific-section {
+        gap: 6px;
+    }
+
+    .keypad {
+        gap: 7px;
+    }
+
+}
