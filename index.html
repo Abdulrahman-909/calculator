@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="A modern scientific calculator built with HTML, CSS and JavaScript.">
+
+    <title>Calculator | Scientific Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Application Header -->
+        <header class="app-header">
+
+            <div class="brand">
+                <h1>Calculator</h1>
+                <span>Scientific Calculator</span>
+            </div>
+
+            <div class="header-controls">
+
+                <button id="angle-mode" class="header-button">
+                    DEG
+                </button>
+
+                <button id="theme-toggle" class="header-button"
+                        aria-label="Toggle theme">
+                    Theme
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+
+            <!-- Calculator Section -->
+            <section class="calculator-panel"
+                     aria-label="Calculator">
+
+                <!-- Display -->
+                <div class="calculator-display">
+
+                    <div id="expression"
+                         class="expression"
+                         aria-label="Current expression">
+                        0
+                    </div>
+
+                    <div id="result"
+                         class="result"
+                         aria-live="polite"
+                         aria-label="Calculation result">
+                        0
+                    </div>
+
+                </div>
+
+
+                <!-- Scientific Buttons -->
+                <section class="scientific-section"
+                         aria-label="Scientific functions">
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="sin">sin</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="cos">cos</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="tan">tan</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="log">log</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="ln">ln</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="sqrt">√</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="square">x²</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="power">xʸ</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="pi">π</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="e">e</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="factorial">n!</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="open-parenthesis">(</button>
+
+                    <button class="calculator-button"
+                            data-action="scientific"
+                            data-value="close-parenthesis">)</button>
+
+                </section>
+
+
+                <!-- Standard Calculator Buttons -->
+                <section class="keypad"
+                         aria-label="Standard calculator buttons">
+
+                    <button class="calculator-button utility"
+                            data-action="clear">AC</button>
+
+                    <button class="calculator-button utility"
+                            data-action="delete">DEL</button>
+
+                    <button class="calculator-button utility"
+                            data-action="percent">%</button>
+
+                    <button class="calculator-button operator"
+                            data-action="operator"
+                            data-value="/">÷</button>
+
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="7">7</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="8">8</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="9">9</button>
+
+                    <button class="calculator-button operator"
+                            data-action="operator"
+                            data-value="*">×</button>
+
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="4">4</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="5">5</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="6">6</button>
+
+                    <button class="calculator-button operator"
+                            data-action="operator"
+                            data-value="-">−</button>
+
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="1">1</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="2">2</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="3">3</button>
+
+                    <button class="calculator-button operator"
+                            data-action="operator"
+                            data-value="+">+</button>
+
+
+                    <button class="calculator-button utility"
+                            data-action="sign">+/−</button>
+
+                    <button class="calculator-button"
+                            data-action="number"
+                            data-value="0">0</button>
+
+                    <button class="calculator-button"
+                            data-action="decimal">.</button>
+
+                    <button class="calculator-button equals"
+                            data-action="calculate">=</button>
+
+                </section>
+
+            </section>
+
+
+            <!-- History Sidebar -->
+            <aside class="history-panel"
+                   aria-label="Calculation history">
+
+                <div class="history-header">
+
+                    <h2>History</h2>
+
+                    <button id="clear-history"
+                            class="text-button">
+                        Clear
+                    </button>
+
+                </div>
+
+                <div id="history-list"
+                     class="history-list">
+
+                    <p class="empty-history">
+                        Your calculations will appear here.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </main>
+
+
+        <!-- Application Footer -->
+        <footer class="app-footer">
+
+            <p>Scientific Calculator</p>
+
+            <button id="copy-result" class="text-button">
+                Copy Result
+            </button>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
